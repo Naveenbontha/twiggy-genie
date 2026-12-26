@@ -41,17 +41,13 @@ CREATE TABLE "dishes" (
 	"id" text PRIMARY KEY NOT NULL,
 	"restaurant_id" text NOT NULL,
 	"name" text NOT NULL,
-	"description" text DEFAULT '' NOT NULL,
-	"cuisine" text DEFAULT '' NOT NULL,
-	"category" text DEFAULT '' NOT NULL,
 	"price" integer NOT NULL,
 	"food_type" "food_type" NOT NULL,
 	"jain_friendly" boolean NOT NULL,
 	"spice_level" integer NOT NULL,
 	"allergens" text[] NOT NULL,
 	"prep_time_min" integer NOT NULL,
-	"rating" double precision,
-	"available" boolean DEFAULT true NOT NULL,
+	"rating" double precision NOT NULL,
 	CONSTRAINT "dish_price_positive" CHECK ("dishes"."price" > 0)
 );
 --> statement-breakpoint
@@ -88,13 +84,14 @@ CREATE TABLE "restaurants" (
 	"id" text PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
 	"city" text NOT NULL,
-	"area" text DEFAULT '' NOT NULL,
-	"cuisines" text[] NOT NULL,
+	"cuisine" text NOT NULL,
 	"description" text DEFAULT '' NOT NULL,
 	"rating" double precision NOT NULL,
 	"lat" double precision NOT NULL,
 	"lng" double precision NOT NULL,
-	"is_open" boolean NOT NULL
+	"open_hours" text NOT NULL,
+	"is_open" boolean NOT NULL,
+	"price_band" integer NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "tokens" (

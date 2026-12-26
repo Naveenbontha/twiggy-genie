@@ -67,9 +67,9 @@ describe("search", () => {
     expect(ids(near)).not.toContain("fardal");
     for (const r of near.restaurants) for (const d of r.matching_dishes) expect(d.eta_minutes).toBe(15 + r.travel_minutes);
   });
-  it("hides closed restaurants, other cities, sold-out and unsafe dishes", async () => {
+  it("hides closed restaurants, other cities and unsafe dishes", async () => {
     const found = ids(await (await session({ diet: "veg", allergens: ["peanuts", "dairy"] })).call("search_restaurants", { limit: 25 }));
-    for (const id of ["closedidli", "vada", "soldout", "satay", "chutney", "chicken", "eggcurry", "paneer"]) expect(found).not.toContain(id);
+    for (const id of ["closedidli", "vada", "satay", "chutney", "chicken", "eggcurry", "paneer"]) expect(found).not.toContain(id);
     expect(found).toContain("dal");
   });
   it("names the filter to relax when nothing matches", async () => {
@@ -90,7 +90,7 @@ describe("add_to_cart guardrails", () => {
     [{ allergens: ["dairy"] }, "paneer", "ALLERGEN_VIOLATION"],
     [{ diet: "veg" }, "chicken", "DIET_VIOLATION"], [{ diet: "veg" }, "eggcurry", "DIET_VIOLATION"],
     [{ diet: "eggetarian" }, "chicken", "DIET_VIOLATION"], [{ diet: "jain" }, "paneer", "DIET_VIOLATION"], [{ diet: "jain" }, "aloo", "DIET_VIOLATION"],
-    [{}, "closedidli", "RESTAURANT_CLOSED"], [{}, "vada", "OUT_OF_DELIVERY_AREA"], [{}, "soldout", "DISH_UNAVAILABLE"], [{}, "ghost", "DISH_NOT_FOUND"],
+    [{}, "closedidli", "RESTAURANT_CLOSED"], [{}, "vada", "OUT_OF_DELIVERY_AREA"], [{}, "ghost", "DISH_NOT_FOUND"],
   ])("%j adding %s gives %s", async (profile, dish_id, code) => {
     const { call } = await session(profile);
     expect((await call("add_to_cart", { dish_id, quantity: 1 })).error.code).toBe(code);

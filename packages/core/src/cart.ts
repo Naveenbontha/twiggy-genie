@@ -54,8 +54,6 @@ export function assertOrderable(user: User, dish: Dish, restaurant: Restaurant) 
     throw new AppError("RESTAURANT_CLOSED", `${safeLabel(restaurant.name)} is closed and is not accepting orders.`, { restaurant_id: restaurant.id });
   if (restaurant.city !== user.city)
     throw new AppError("OUT_OF_DELIVERY_AREA", `${safeLabel(restaurant.name)} is in ${restaurant.city} and does not deliver to ${user.city}.`, { restaurant_city: restaurant.city, user_city: user.city });
-  if (!dish.available)
-    throw new AppError("DISH_UNAVAILABLE", `"${safeLabel(dish.name)}" is not available right now.`, { dish_id: dish.id });
 }
 
 export interface CartChange { dish_id: string; quantity: number; mode?: "add" | "set"; replace_cart?: boolean; restaurant_id?: string }

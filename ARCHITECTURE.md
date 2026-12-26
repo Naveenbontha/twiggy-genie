@@ -77,7 +77,7 @@ A prompt is a request to a model. It can be ignored, misread, or argued with by 
 |---|---|---|
 | Allergens | `core/guardrails.ts` | Canonical names with synonyms (groundnut is peanut, milk is dairy, "nuts" covers both kinds). Unknown allergens are kept and matched literally. Dish names are checked too, in case a label is incomplete. |
 | Diet | `core/guardrails.ts` | Uses the dish's food type and Jain flag, plus words in the name that contradict them. |
-| Closed restaurant, other city, sold out | `core/cart.ts` | Refused when adding, previewing and placing. |
+| Closed restaurant, other city | `core/cart.ts` | Refused when adding, previewing and placing. |
 | Above ₹2,000 | `core/orders.ts` | `place_order` refuses until `confirm_high_value` is true. In Genie, code sets that flag only after a second yes in a later turn; the model's own value is ignored. |
 | Prompt injection | `core/sanitize.ts` | See below. |
 

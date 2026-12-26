@@ -20,7 +20,7 @@ type Handlers = { [K in ToolName]: (args: z.output<(typeof inputs)[K]>) => Promi
 const META: Record<ToolName, { title: string; description: string; annotations: ToolAnnotations }> = {
   search_restaurants: {
     title: "Search restaurants",
-    description: "Find open restaurants in the user's city, with matching dishes that already respect their diet and allergens. Spice level runs from 0 (none) upwards. If nothing matches, relaxing_would_help names the filters to relax.",
+    description: "Find open restaurants in the user's city, with matching dishes that already respect their diet and allergens. Spice level runs from 0 (none) to 5. Cuisines: South Indian, North Indian, Chinese, Street Food, Healthy, Seafood, Biryani, Desserts. If nothing matches, relaxing_would_help names the filters to relax.",
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   get_menu: {

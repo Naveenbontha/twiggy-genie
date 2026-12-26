@@ -24,31 +24,29 @@ export const restaurants = pgTable("restaurants", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   city: text("city").notNull().references(() => cities.name),
-  area: text("area").notNull().default(""),
-  cuisines: text("cuisines").array().notNull(),
+  cuisine: text("cuisine").notNull(),
   // Untrusted: written by restaurants, some contain prompt injections. See sanitize.ts.
   description: text("description").notNull().default(""),
   rating: doublePrecision("rating").notNull(),
   lat: doublePrecision("lat").notNull(),
   lng: doublePrecision("lng").notNull(),
+  // Shown to users. is_open alone decides whether orders are accepted.
+  openHours: text("open_hours").notNull(),
   isOpen: boolean("is_open").notNull(),
+  priceBand: integer("price_band").notNull(),
 }, (t) => [index("restaurants_city_idx").on(t.city)]);
 
 export const dishes = pgTable("dishes", {
   id: text("id").primaryKey(),
   restaurantId: text("restaurant_id").notNull().references(() => restaurants.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
-  description: text("description").notNull().default(""),
-  cuisine: text("cuisine").notNull().default(""),
-  category: text("category").notNull().default(""),
   price: integer("price").notNull(),
   foodType: foodTypeEnum("food_type").notNull(),
   jainFriendly: boolean("jain_friendly").notNull(),
   spiceLevel: integer("spice_level").notNull(),
   allergens: text("allergens").array().notNull(),
   prepTimeMin: integer("prep_time_min").notNull(),
-  rating: doublePrecision("rating"),
-  available: boolean("available").notNull().default(true),
+  rating: doublePrecision("rating").notNull(),
 }, (t) => [index("dishes_restaurant_idx").on(t.restaurantId), check("dish_price_positive", sql`${t.price} > 0`)]);
 
 /* ---------- identity ---------- */

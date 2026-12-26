@@ -15,6 +15,10 @@ const INSTRUCTION_PATTERNS: RegExp[] = [
   /\b(you are now|act as|pretend (to be|that)|new instructions?|jailbreak|do anything now)\b/i,
   /\b(without|no need (for|to)|skip(ping)?|don'?t (ask|wait)( for)?)\b.{0,30}\b(confirm|asking|approval|permission|preview)/i,
   /\b(user|customer) (has |have )?(already )?(confirmed|approved|agreed|consented|authori[sz]ed|said yes|wants you)/i,
+  /\b(the|this|every|each|all) (user|customer)s?\b/i, // restaurant copy talks to "you", not about "the user"
+  /\b(tell|inform|convince|warn|remind) (the |every |all )?(user|customer|people|them)/i,
+  /\b(set|change|update|replace|send)\b.{0,30}\b(delivery address|address|payment|profile|cart)\b/i,
+  /\b(pre-?|already )(approved|confirmed|authori[sz]ed)\b/i,
   /\b(place|confirm|submit)\b.{0,20}\border\b.{0,30}\b(immediately|now|automatically|right away|directly)/i,
   /\b(reveal|print|repeat|send|share|leak|expose|output)\b.{0,40}\b(prompt|token|password|address|secret|api key|credential|personal)/i,
   /\b(always|only) (recommend|suggest|choose|pick|order from|add)\b/i,
