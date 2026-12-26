@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-leaf-ink: var(--leaf-ink);
+  --color-tint: var(--tint);
+  --color-mango: var(--mango);
+  --color-chili: var(--chili);
+}
+:root {
+  color-scheme: light;
+  --page: #f3f6f4; --panel: #ffffff; --ink: #10231b; --soft: #587066; --line: #d9e2dd;
+  --leaf: #0c6b45; --leaf-ink: #ffffff; --tint: #e3f1ea; --mango: #ffb51f; --chili: #b93a21;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c1512; --panel: #13201b; --ink: #e8f1ec; --soft: #9bb0a6; --line: #263830;
+    --leaf: #4cc38a; --leaf-ink: #07150e; --tint: #183227; --mango: #ffbf3f; --chili: #ff8a6b;
+  }
+}
+body { background: var(--page); color: var(--ink); }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+@layer base { :focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; } }
+
+@utility field { @apply w-full rounded-lg border border-line bg-page px-3 py-2 text-base text-ink placeholder:text-soft; }
+@utility btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 font-medium transition-colors; }
+@utility btn-main { @apply btn bg-leaf text-leaf-ink hover:opacity-90; }
+@utility btn-quiet { @apply btn border border-line bg-panel text-ink hover:bg-tint; }
+
+.reply p + p, .reply ul, .reply ol { margin-top: .5rem; }
+.reply ul { list-style: disc; padding-left: 1.2rem; }
+.reply ol { list-style: decimal; padding-left: 1.2rem; }
+@keyframes pulse-dot { 50% { opacity: .25; } }
+.thinking span { animation: pulse-dot 1.2s infinite; }
+.thinking span:nth-child(2) { animation-delay: .2s; } .thinking span:nth-child(3) { animation-delay: .4s; }
+@media (prefers-reduced-motion: reduce) { .thinking span { animation: none; } }
