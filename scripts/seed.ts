@@ -14,6 +14,8 @@ const DEMO = [
 ];
 
 async function main() {
+  // Without this, a hosted build would seed a throwaway database and look successful.
+  if (process.env.VERCEL && !process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set. Add it in the Vercel project's environment variables.");
   if (!process.env.DATABASE_URL) mkdirSync(process.env.PGLITE_DIR!, { recursive: true });
   const db = await getDb();
   await migrateDb(db, `${root}drizzle`, Boolean(process.env.DATABASE_URL));
@@ -26,4 +28,4 @@ async function main() {
   console.log(`Seeded ${catalog.restaurants.length} restaurants, ${catalog.dishes.length} dishes and ${DEMO.length} demo accounts.`);
   process.exit(0);
 }
-void main();
+main().catch((e) => { console.error(e); process.exit(1); });
