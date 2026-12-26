@@ -8,7 +8,7 @@ import {
 } from "@twiggy/core";
 import { inputs, outputs, type ToolName } from "./schemas";
 
-export { TOOL_NAMES, type ToolName } from "./schemas";
+export { inputs, TOOL_NAMES, type ToolName } from "./schemas";
 
 const INSTRUCTIONS = `Twiggy: food ordering for one signed-in user, prices in INR.
 Flow: search_restaurants or get_menu, add_to_cart, preview_order, show the preview, wait for the user's explicit yes, place_order.
