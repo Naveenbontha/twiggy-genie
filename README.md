@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+Live app: https://twiggy-genie-ruby-gamma.vercel.app
+
 Order food by chatting, in Twiggy's own web app or from any assistant that speaks MCP.
 
 - **Commerce API:** accounts, search, menus, carts, orders and an order-status simulator.
@@ -62,7 +64,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport 
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+      "args": ["-y", "mcp-remote", "https://twiggy-genie-ruby-gamma.vercel.app/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
       "env": { "TWIGGY_AUTH": "Bearer twg_..." }
     }
   }
@@ -72,7 +74,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport 
 **Cursor**, in `.cursor/mcp.json`
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-ruby-gamma.vercel.app/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
 
 | Tool | Input | Notes |
@@ -116,7 +118,20 @@ TEST_DATABASE_URL=postgres://... npm test    # the same tests on a real Postgres
 
 ## Eval results
 
-> **Not run yet.** These numbers need an LLM key. Run the commands below, then paste `evals/results.md` here.
+Run on 26 Dec 2026 with gemini-3.5-flash-lite, on all 40 sample intents.
+
+| Metric | Result |
+|---|---|
+| Task success | 39/40 (98%) |
+| Constraint violations | 0 |
+| Tool calls per task | 4.0 |
+| Turns per task | 1.7 |
+| Latency per turn, median / p95 | 7.5 s / 20.4 s |
+| Estimated cost | $0.3498 total, $0.00874 per task |
+
+Failed case: #4 "something nice". Genie did not ask a clarifying question first.
+
+To run the evals again (needs an LLM key):
 
 ```bash
 npm run build && npm start     # in one terminal
@@ -128,8 +143,8 @@ On a free LLM tier, set `EVAL_PAUSE_MS=15000` to stay under the per-minute limit
 ## Deploy on Vercel
 
 1. Import the repository and set **Root Directory** to `apps/web`.
-2. Add a Neon Postgres database from the project's Storage tab, which sets `DATABASE_URL`.
-3. Add `GEMINI_API_KEY`, and `GROQ_API_KEY` as a fallback for rate limits.
+2. Add a Neon Postgres database and set `DATABASE_URL` to its connection string.
+3. Add `GEMINI_API_KEY`, and optionally `GEMINI_MODEL` and `GROQ_API_KEY` (a fallback for rate limits).
 4. Deploy. The build creates the tables and loads the dataset.
 5. Check that `/api/health` shows 120 restaurants, 3,000 dishes and your models.
 
@@ -140,9 +155,9 @@ On a free LLM tier, set `EVAL_PAUSE_MS=15000` to stay under the per-minute limit
 | M1 | Sign up, log in, profile, per-user isolation | Done, tested |
 | M2 | Search filters, ETA, menus, carts, order lifecycle, closed restaurants | Done, tested |
 | M3 | MCP server with typed schemas and confirmation flow | Done, tested, checked with MCP Inspector and `mcp-remote` |
-| M4 | Genie agent | Built. Tested with scripted models, not yet with a live LLM |
+| M4 | Genie agent | Done. Tested with scripted models and live with gemini-3.5-flash-lite |
 | M5 | Guardrails in code | Done, tested |
-| M6 | Eval script | Built. Results pending an LLM key |
+| M6 | Eval script | Done. 39/40 passed, results above |
 | G1 | Streaming replies and collapsible tool trace | Done |
 | G2 | "Your usual from ...?" | Done |
 | G3 | Live tracking in the chat (SSE) | Done |
@@ -160,3 +175,5 @@ Known limits:
 | Date | Tool | Used for |
 |---|---|---|
 | 26 Dec 2026 | Claude Opus 5.6 (Claude Code) | Architecture, application code, tests, eval script and documentation, from the author's requirements |
+| 26 Dec 2026 | Gemini (gemini-3.5-flash-lite) | The model behind Genie's chat, and the eval run |
+| 27 Dec 2026 | Claude Opus 5.6 | README updates |
